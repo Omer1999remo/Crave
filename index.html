@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crave - Gourmet Food Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'crave-orange': '#FF6B35',
+                        'crave-dark': '#1A1A1A',
+                        'crave-gold': '#FFB627',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'scale-in': 'scaleIn 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #FF6B35 0%, #FFB627 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+        }
+
+        .food-card:hover .food-image {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-scrolled {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-crave-dark text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-crave-orange to-crave-gold rounded-full flex items-center justify-center">
+                    <i class="fas fa-utensils text-white text-lg"></i>
+                </div>
+                <span class="font-display text-2xl font-bold">Crave</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#menu" class="hover:text-crave-orange transition-colors">Menu</a>
+                <a href="#how-it-works" class="hover:text-crave-orange transition-colors">How it Works</a>
+                <a href="#restaurants" class="hover:text-crave-orange transition-colors">Restaurants</a>
+                <a href="#about" class="hover:text-crave-orange transition-colors">About</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button class="hidden md:block hover:text-crave-orange transition-colors">
+                    <i class="fas fa-search text-xl"></i>
+                </button>
+                <button class="hidden md:block hover:text-crave-orange transition-colors relative">
+                    <i class="fas fa-shopping-bag text-xl"></i>
+                    <span
+                        class="absolute -top-2 -right-2 bg-crave-orange text-xs w-5 h-5 rounded-full flex items-center justify-center">3</span>
+                </button>
+                <button
+                    class="bg-gradient-to-r from-crave-orange to-crave-gold px-6 py-2 rounded-full font-semibold hover:shadow-lg hover:shadow-orange-500/30 transition-all transform hover:scale-105">
+                    Order Now
+                </button>
+                <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-crave-dark border-t border-gray-800 p-6">
+            <div class="flex flex-col gap-4">
+                <a href="#menu" class="text-lg hover:text-crave-orange">Menu</a>
+                <a href="#how-it-works" class="text-lg hover:text-crave-orange">How it Works</a>
+                <a href="#restaurants" class="text-lg hover:text-crave-orange">Restaurants</a>
+                <a href="#about" class="text-lg hover:text-crave-orange">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center relative overflow-hidden pt-20">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-crave-orange/20 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-crave-gold/10 rounded-full blur-3xl animate-float"
+                style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8 animate-slide-up">
+                <div class="inline-flex items-center gap-2 glass-effect px-4 py-2 rounded-full">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm font-medium">Fast Delivery in 30 Minutes</span>
+                </div>
+
+                <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight">
+                    Gourmet Food<br>
+                    <span class="text-gradient">Delivered Fast</span>
+                </h1>
+
+                <p class="text-gray-400 text-lg md:text-xl max-w-lg leading-relaxed">
+                    Experience restaurant-quality meals delivered to your doorstep. From local favorites to gourmet
+                    cuisine, we bring the best flavors to you.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1 relative">
+                        <i class="fas fa-map-marker-alt absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Enter delivery address..."
+                            class="w-full bg-white/10 border border-white/20 rounded-full py-4 pl-12 pr-4 focus:outline-none focus:border-crave-orange transition-colors">
+                    </div>
+                    <button
+                        class="bg-gradient-to-r from-crave-orange to-crave-gold px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-orange-500/30 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                        <span>Find Food</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-8 pt-4">
+                    <div class="flex -space-x-3">
+                        <img src="https://i.pravatar.cc/150?img=1"
+                            class="w-10 h-10 rounded-full border-2 border-crave-dark" alt="User">
+                        <img src="https://i.pravatar.cc/150?img=2"
+                            class="w-10 h-10 rounded-full border-2 border-crave-dark" alt="User">
+                        <img src="https://i.pravatar.cc/150?img=3"
+                            class="w-10 h-10 rounded-full border-2 border-crave-dark" alt="User">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-crave-dark bg-crave-orange flex items-center justify-center text-xs font-bold">
+                            +2k</div>
+                    </div>
+                    <div>
+                        <div class="flex text-crave-gold gap-1">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">Trusted by 10,000+ foodies</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative animate-scale-in">
+                <div class="relative z-10">
+                    <img src="https://img.freepik.com/premium-photo/gourmet-dish-with-fresh-greens-vibrant-colors-dark-background-food-looks-elegant-artistic-perfect-food-styling-culinary-photography-enthusiasts-professional-food-photo-ai_372197-54044.jpg"
+                        alt="Gourmet Food"
+                        class="rounded-3xl shadow-2xl shadow-orange-500/20 w-full object-cover h-[500px]">
+
+                    <!-- Floating Cards -->
+                    <div class="absolute -left-8 top-1/4 glass-effect p-4 rounded-2xl animate-float">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock text-green-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Delivery Time</p>
+                                <p class="font-bold">25-30 min</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -right-4 bottom-1/4 glass-effect p-4 rounded-2xl animate-float"
+                        style="animation-delay: 1s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-crave-orange/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-fire text-crave-orange"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Calories</p>
+                                <p class="font-bold">450 kcal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decorative Circle -->
+                <div class="absolute inset-0 border-2 border-crave-orange/30 rounded-3xl transform rotate-3 scale-105">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-crave-dark relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="scroll-reveal glass-effect p-8 rounded-3xl hover:bg-white/10 transition-all group">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-crave-orange to-crave-gold rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-bolt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-400 leading-relaxed">Average delivery time of 25 minutes. Hot food delivered
+                        while it's still fresh and steaming.</p>
+                </div>
+
+                <div class="scroll-reveal glass-effect p-8 rounded-3xl hover:bg-white/10 transition-all group"
+                    style="transition-delay: 0.1s;">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-award text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Top Restaurants</h3>
+                    <p class="text-gray-400 leading-relaxed">Partnered with over 500+ premium restaurants and local
+                        favorites in your city.</p>
+                </div>
+
+                <div class="scroll-reveal glass-effect p-8 rounded-3xl hover:bg-white/10 transition-all group"
+                    style="transition-delay: 0.2s;">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Safe Delivery</h3>
+                    <p class="text-gray-400 leading-relaxed">Contactless delivery options and sealed packaging to ensure
+                        your food stays safe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section id="menu" class="py-24 relative overflow-hidden">
+        <div
+            class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-crave-orange/50 to-transparent">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-crave-orange font-semibold tracking-wider uppercase text-sm">Our Menu</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-4">Popular Dishes</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Discover the most loved dishes from our partner restaurants,
+                    curated just for you.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dish 1 -->
+                <div
+                    class="scroll-reveal food-card group bg-white/5 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&auto=format&fit=crop&q=60"
+                            alt="Pizza" class="food-image w-full h-full object-cover transition-transform duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-crave-orange text-white text-xs font-bold px-3 py-1 rounded-full">
+                            -20%
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold">Truffle Pizza</h3>
+                            <span class="text-crave-gold font-bold">$24</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Black truffle, mozzarella, mushrooms</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-crave-gold text-sm">
+                                <i class="fas fa-star"></i>
+                                <span class="text-white ml-1">4.9</span>
+                            </div>
+                            <button
+                                class="w-10 h-10 bg-crave-orange rounded-full flex items-center justify-center hover:bg-crave-gold transition-colors group-hover:scale-110">
+                                <i class="fas fa-plus text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 2 -->
+                <div class="scroll-reveal food-card group bg-white/5 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300"
+                    style="transition-delay: 0.1s;">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&auto=format&fit=crop&q=60"
+                            alt="Burger"
+                            class="food-image w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold">Wagyu Burger</h3>
+                            <span class="text-crave-gold font-bold">$28</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Premium wagyu beef, brioche bun</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-crave-gold text-sm">
+                                <i class="fas fa-star"></i>
+                                <span class="text-white ml-1">4.8</span>
+                            </div>
+                            <button
+                                class="w-10 h-10 bg-crave-orange rounded-full flex items-center justify-center hover:bg-crave-gold transition-colors group-hover:scale-110">
+                                <i class="fas fa-plus text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 3 -->
+                <div class="scroll-reveal food-card group bg-white/5 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300"
+                    style="transition-delay: 0.2s;">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&auto=format&fit=crop&q=60"
+                            alt="Salad" class="food-image w-full h-full object-cover transition-transform duration-500">
+                        <div
+                            class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Healthy
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold">Quinoa Bowl</h3>
+                            <span class="text-crave-gold font-bold">$18</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Quinoa, avocado, cherry tomatoes</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-crave-gold text-sm">
+                                <i class="fas fa-star"></i>
+                                <span class="text-white ml-1">4.7</span>
+                            </div>
+                            <button
+                                class="w-10 h-10 bg-crave-orange rounded-full flex items-center justify-center hover:bg-crave-gold transition-colors group-hover:scale-110">
+                                <i class="fas fa-plus text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dish 4 -->
+                <div class="scroll-reveal food-card group bg-white/5 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300"
+                    style="transition-delay: 0.3s;">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500&auto=format&fit=crop&q=60"
+                            alt="Pasta" class="food-image w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-display text-xl font-bold">Lobster Pasta</h3>
+                            <span class="text-crave-gold font-bold">$32</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Fresh lobster, linguine, white wine</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-crave-gold text-sm">
+                                <i class="fas fa-star"></i>
+                                <span class="text-white ml-1">5.0</span>
+                            </div>
+                            <button
+                                class="w-10 h-10 bg-crave-orange rounded-full flex items-center justify-center hover:bg-crave-gold transition-colors group-hover:scale-110">
+                                <i class="fas fa-plus text-white"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button
+                    class="border-2 border-crave-orange text-crave-orange px-8 py-3 rounded-full font-semibold hover:bg-crave-orange hover:text-white transition-all">
+                    View Full Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 bg-gradient-to-b from-crave-dark to-black relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-crave-orange font-semibold tracking-wider uppercase text-sm">Process</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-4">How It Works</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Get your favorite food in three simple steps</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Connection Lines -->
+                <div
+                    class="hidden md:block absolute top-1/4 left-1/3 right-1/3 h-0.5 bg-gradient-to-r from-crave-orange to-crave-gold opacity-30">
+                </div>
+
+                <!-- Step 1 -->
+                <div class="scroll-reveal text-center relative">
+                    <div
+                        class="w-20 h-20 mx-auto bg-gradient-to-br from-crave-orange to-crave-gold rounded-full flex items-center justify-center text-3xl font-bold mb-6 relative z-10 shadow-lg shadow-orange-500/30">
+                        1
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Choose Your Food</h3>
+                    <p class="text-gray-400">Browse through hundreds of restaurants and cuisines. Filter by your
+                        preferences and dietary needs.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="scroll-reveal text-center relative" style="transition-delay: 0.2s;">
+                    <div
+                        class="w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-3xl font-bold mb-6 relative z-10 shadow-lg shadow-purple-500/30">
+                        2
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Place Order</h3>
+                    <p class="text-gray-400">Customize your meal, add to cart, and checkout securely. Multiple payment
+                        options available.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="scroll-reveal text-center relative" style="transition-delay: 0.4s;">
+                    <div
+                        class="w-20 h-20 mx-auto bg-gradient-to-br from-green-500 to-teal-500 rounded-full flex items-center justify-center text-3xl font-bold mb-6 relative z-10 shadow-lg shadow-green-500/30">
+                        3
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Fast Delivery</h3>
+                    <p class="text-gray-400">Track your order in real-time. Our drivers ensure your food arrives hot and
+                        fresh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download CTA -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-crave-orange/20 to-crave-gold/20"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="glass-effect rounded-3xl p-8 md:p-16 flex flex-col md:flex-row items-center gap-12">
+                <div class="flex-1 scroll-reveal">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Get The App</h2>
+                    <p class="text-gray-300 text-lg mb-8">Download our app for exclusive deals, faster ordering, and
+                        real-time tracking. Available on iOS and Android.</p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button
+                            class="bg-white text-black px-6 py-3 rounded-xl flex items-center gap-3 hover:bg-gray-100 transition-colors">
+                            <i class="fab fa-apple text-3xl"></i>
+                            <div class="text-left">
+                                <p class="text-xs text-gray-600">Download on the</p>
+                                <p class="font-bold text-lg">App Store</p>
+                            </div>
+                        </button>
+                        <button
+                            class="bg-white text-black px-6 py-3 rounded-xl flex items-center gap-3 hover:bg-gray-100 transition-colors">
+                            <i class="fab fa-google-play text-2xl"></i>
+                            <div class="text-left">
+                                <p class="text-xs text-gray-600">Get it on</p>
+                                <p class="font-bold text-lg">Google Play</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex-1 scroll-reveal">
+                    <img src="https://cdn.dribbble.com/userupload/43484175/file/original-2e7de541e7218937c73858df07ba9841.png?resize=400x0"
+                        alt="App Preview"
+                        class="rounded-2xl shadow-2xl transform hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 bg-black">
+        <div class="max-w-4xl mx-auto px-6 text-center scroll-reveal">
+            <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Stay Updated</h2>
+            <p class="text-gray-400 mb-8">Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
+            </p>
+
+            <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto"
+                onsubmit="event.preventDefault(); showNotification('Thanks for subscribing!');">
+                <input type="email" placeholder="Enter your email" required
+                    class="flex-1 bg-white/10 border border-white/20 rounded-full py-4 px-6 focus:outline-none focus:border-crave-orange transition-colors">
+                <button type="submit"
+                    class="bg-gradient-to-r from-crave-orange to-crave-gold px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-orange-500/30 transition-all transform hover:scale-105">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-crave-dark border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-br from-crave-orange to-crave-gold rounded-full flex items-center justify-center">
+                            <i class="fas fa-utensils text-white text-lg"></i>
+                        </div>
+                        <span class="font-display text-2xl font-bold">Crave</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Delivering happiness to your doorstep. Quality food, fast delivery,
+                        and exceptional service.</p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-crave-orange transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-crave-orange transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-crave-orange transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Company</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-crave-orange transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-crave-orange transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-crave-orange transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-crave-orange transition-colors">Press</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Support</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-crave-orange transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-crave-orange transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-crave-orange transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-crave-orange transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Contact</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-crave-orange"></i>
+                            <span>123 Food Street, Cuisine City</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-crave-orange"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-crave-orange"></i>
+                            <span>hello@crave.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© 2026 Crave Food Delivery. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="notification"
+        class="fixed bottom-8 right-8 bg-crave-orange text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 transition-transform duration-300 z-50 flex items-center gap-3">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Notification</span>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Notification Function
+        function showNotification(text) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            notificationText.textContent = text;
+            notification.classList.remove('translate-y-24');
+
+            setTimeout(() => {
+                notification.classList.add('translate-y-24');
+            }, 3000);
+        }
+
+        // Add to Cart Animation
+        document.querySelectorAll('.fa-plus').forEach(btn => {
+            btn.parentElement.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const card = this.closest('.food-card');
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = 'scale(1)';
+                }, 150);
+                showNotification('Added to cart!');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Parallax Effect for Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+
+</html>
